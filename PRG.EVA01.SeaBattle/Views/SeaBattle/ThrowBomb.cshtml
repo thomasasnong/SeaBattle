@@ -1,0 +1,70 @@
+﻿@model PRG.EVA01.SeaBattle.ViewModels.SeaBattle.ThrowBombViewModel
+
+@if (Model.ShowForm)
+{
+    <form asp-controller="SeaBattle"
+        asp-action="ThrowBomb"
+        method="post">
+    
+        <input asp-for="GameId" type="hidden" />
+
+        <div class="form-group">
+            <label for="Letter">Letter</label>
+            <input name="Letter" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label for="Number">Number</label>
+            <input name="Number" class="form-control" />
+        </div>
+
+        <div class="form-group mt-3">
+            <input type="submit" value="Throw Bomb" class="btn btn-primary" />
+        </div>
+    </form>
+}
+
+@if (Model.ShowFinishedMessage)
+{
+    <h2>Dit spel is beëindigd.</h2>
+    <h2>Game Info:</h2>
+    <ul>
+        <li>Game id: @Model.GameId</li>
+        <li>Speler: @Model.PlayerName</li>
+        <li>Gestart met spelen: @Model.StartedPlayingOn</li>
+        <li>Aantal afgevuurde schoten: @Model.NumberOfShotsFired</li>
+        <li>Aantal geraakte schoten: @Model.NumberOfShotsHit</li>
+        <li>Aantal gezonken boten: @Model.NumberOfBoatsSunk</li>
+    </ul>
+}
+
+@if (!string.IsNullOrEmpty(Model.Result))
+{
+    <h2>Game Info:</h2>
+    <ul>
+        <li>Game id: @Model.GameId</li>
+        <li>Speler: @Model.PlayerName</li>
+        <li>Gestart met spelen: @Model.StartedPlayingOn</li>
+        <li>Aantal afgevuurde schoten: @Model.NumberOfShotsFired</li>
+        <li>Aantal geraakte schoten: @Model.NumberOfShotsHit</li>
+    </ul>
+
+    <h2>Bom Info:</h2>
+    <ul>
+        <li>Locatie: @Model.Location</li>
+        <li>Resultaat: @Model.Result</li>
+        <li>Aantal gezonken boten: @Model.NumberOfBoatsSunk</li>
+    </ul>
+}
+
+@if (Model.ShowGameResult)
+{
+    if (Model.GameStatus == GameStatus.Won)
+    {
+        <h1 style="color: green">Je hebt gewonnen!</h1>
+    }
+    else if (Model.GameStatus == GameStatus.Lost)
+    {
+        <h1 style="color: red">Je hebt verloren!</h1>
+    }
+}

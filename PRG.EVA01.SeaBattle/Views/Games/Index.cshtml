@@ -1,0 +1,66 @@
+@model IEnumerable<PRG.EVA01.SeaBattle.Models.Game>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StartedPlayingOn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NumberOfShotsFired)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NumberOfShotsHit)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.PlayerName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.StartedPlayingOn)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.NumberOfShotsFired)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.NumberOfShotsHit)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Status)
+            </td>
+            <td>
+                <a asp-controller="SeaBattle" asp-action="ThrowBomb" asp-route-gameId="@item.Id">ThrowBomb</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                @if (User.IsInRole("Administrator"))
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                        <span>|</span>
+                    }
+                
+                <a asp-controller="GameLogs" asp-action="Index" asp-route-gameId="@item.Id">Logs</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
